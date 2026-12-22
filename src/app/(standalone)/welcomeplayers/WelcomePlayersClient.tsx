@@ -348,6 +348,7 @@ export default function WelcomePlayersClient() {
   const finishTimer = useRef<number | null>(null);
   const frameRef = useRef<number | null>(null);
   const attractInitialized = useRef(false);
+  const attractRevision = useRef<string | null>(null);
   const interacted = useRef(false);
   const modalVisible = useRef(showModal);
   modalVisible.current = showModal;
@@ -384,10 +385,17 @@ export default function WelcomePlayersClient() {
         const data = await response.json();
         if (!response.ok || !data?.ok || cancelled) return;
         const next = data.config as WelcomeAttractConfig;
+        const previousRevision = attractRevision.current;
+        const mediaChanged = previousRevision !== null && previousRevision !== next.revision;
+        const mediaAdded = previousRevision === null && Boolean(next.enabled && next.url);
+        attractRevision.current = next.revision;
         setAttract((previous) => previous.enabled === next.enabled && previous.url === next.url && previous.revision === next.revision && previous.mediaType === next.mediaType && previous.imageEffect === next.imageEffect ? previous : next);
         if (!attractInitialized.current) {
           attractInitialized.current = true;
           if (next.enabled && next.url && !interacted.current && !spinPending.current && !modalVisible.current) setShowAttract(true);
+        }
+        if ((mediaChanged || mediaAdded) && next.enabled && next.url && !spinPending.current && !modalVisible.current) {
+          setShowAttract(true);
         }
         if (!next.enabled || !next.url) setShowAttract(false);
       } catch { /* La ruleta sigue disponible si falla la pantalla de espera. */ }
