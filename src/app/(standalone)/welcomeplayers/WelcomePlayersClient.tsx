@@ -639,8 +639,6 @@ export default function WelcomePlayersClient() {
 
       <div className={[layout.stageClassName, "relative z-[2]"].join(" ")}>
         <header className={layout.headerClassName}>
-          <img src="/loungewhite.png" alt="Ktdral Lounge" className={layout.logoClassName} />
-
           <div className={layout.introClassName}>
             <h1 className={layout.titleClassName}>
               Toca <span className="bg-gradient-to-r from-[#FF3CAC] via-[#FF8A3D] to-[#FFD447] bg-clip-text text-transparent">y gana</span>
@@ -691,7 +689,7 @@ export default function WelcomePlayersClient() {
 
         <div className="grid grid-cols-2 gap-3">
           <StatCard label="GIROS · JORNADA" value={stats?.totalSpins ?? "—"} className={layout.statsCardClassName} />
-          <StatCard label="PREMIOS" value={stats?.activePrizes ?? activePrizeCount} className={layout.statsCardClassName} />
+          <StatCard label="PREMIOS JORNADA" value={stats?.activePrizes ?? activePrizeCount} className={layout.statsCardClassName} />
         </div>
 
 
@@ -707,6 +705,7 @@ export default function WelcomePlayersClient() {
             <span>{welcomeMessage}</span>
             <span className="h-px w-12 bg-white/15" />
           </span>
+          <img src="/loungewhite.png" alt="Ktdral Lounge" className={`${layout.logoClassName} mx-auto mt-3`} />
         </footer>
       </div>
 
